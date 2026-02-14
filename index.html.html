@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaura ❤️ Tarun</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    text-align:center;
+    color:white;
+    overflow-x:hidden;
+}
+
+.container {
+    padding:40px 20px;
+}
+
+h1 {
+    font-size:36px;
+}
+
+.counter {
+    font-size:18px;
+    margin:15px 0;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+    max-width:700px;
+    margin:auto;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.gallery img {
+    width:100%;
+    max-width:450px;
+    border-radius:15px;
+    margin-top:15px;
+    transition:0.8s ease-in-out;
+}
+
+button {
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+.yes {
+    background:white;
+    color:#ff4b6e;
+}
+
+.no {
+    background:#ff4b6e;
+    color:white;
+}
+
+.hidden {
+    display:none;
+    font-size:22px;
+    margin-top:20px;
+}
+
+.heart {
+    position:fixed;
+    color:white;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-100vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Second Valentine Gaura ❤️</h1>
+    <div class="counter" id="loveCounter"></div>
+
+    <div class="card">
+        <p>
+        We started our journey on 5 February 2024.  
+        Every single day with you is special to me.  
+        I know sometimes my behavior hurts you, and I am truly sorry.  
+        Please believe me, I never hurt you intentionally.  
+        I love you more deeply than I ever imagined.
+        </p>
+
+        <div class="gallery">
+            <img id="slide" src="photo1.jpg">
+        </div>
+
+        <h2>Will you be my Forever Valentine? 💍❤️</h2>
+
+        <button class="yes" onclick="sayYes()">Yes ❤️</button>
+        <button class="no" onclick="moveNo(this)">No 😜</button>
+
+        <div id="message" class="hidden">
+            Yaaaay!!! I Love You So Much Gaura ❤️😭  
+            You Are My Forever.
+        </div>
+    </div>
+</div>
+
+<audio id="bgMusic" src="perfect.mp3"></audio>
+
+<script>
+// Relationship Counter
+const startDate = new Date("February 5, 2024 00:00:00");
+const today = new Date();
+const diffTime = today - startDate;
+const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+document.getElementById("loveCounter").innerHTML =
+    "Together for " + diffDays + " beautiful days ❤️";
+
+// Slideshow (5 photos)
+let images = [
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg",
+"photo5.jpg"
+];
+
+let index = 0;
+setInterval(() => {
+    index = (index + 1) % images.length;
+    document.getElementById("slide").src = images[index];
+}, 3000);
+
+// YES Button
+function sayYes() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("bgMusic").play();
+    createHearts();
+}
+
+// NO Button runs away
+function moveNo(button) {
+    button.style.position = "absolute";
+    button.style.top = Math.random()*80 + "%";
+    
+    button.style.left = Math.random()*80 + "%";
+}
+
+// Floating Hearts Animation
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = Math.random()*20 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove();},4000);
+    },300);
+}
+</script>
+
+</body>
+</html>
